@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Pino Pizza’s Italian pizza and pasta menu.">
+  <meta name="theme-color" content="#F5F0E6">
+  <title>قائمة بينو بيتزا</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script src="js/menu-data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#menu"><span lang="ar" dir="rtl">انتقل إلى القائمة</span><span lang="en" dir="ltr">Skip to menu</span></a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/logo/pino-logo.png" width="6250" height="6250" alt="">
+        <span class="sr-only"><span lang="ar" dir="rtl">بينو بيتزا</span><span lang="en" dir="ltr">Pino Pizza</span></span>
+      </a>
+
+      <div class="language-switch" role="group" aria-label="لغة القائمة">
+        <button type="button" data-language="ar" aria-pressed="true" aria-label="العربية">AR</button>
+        <button type="button" data-language="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="categories" aria-label="أقسام القائمة">
+    <div class="category-inner"></div>
+  </nav>
+
+  <main class="menu-book" id="menu">
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="cover-copy">
+        <img class="cover-logo" src="assets/logo/pino-logo.png" alt="Pino Pizza Italian Restaurant" width="6250" height="6250">
+        <h1 id="cover-title"><span lang="en" dir="ltr">Menu</span><span lang="ar" dir="rtl">القائمة</span></h1>
+        <div class="ornament" aria-hidden="true"><span></span></div>
+        <p class="cover-subtitle" lang="en" dir="ltr">Pizza &amp; Pasta</p>
+        <p class="cover-subtitle-ar" lang="ar" dir="rtl">بيتزا وباستا</p>
+      </div>
+      <div class="cover-photo" id="cover-photo"></div>
+    </section>
+
+    <div id="menu-sections"></div>
+    <noscript>
+      <p class="no-script" lang="ar" dir="rtl">فعّل جافاسكريبت لعرض القائمة.</p>
+      <p class="no-script" lang="en" dir="ltr">Enable JavaScript to view the menu.</p>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <p class="preview-note">
+      <span lang="ar" dir="rtl">قائمة تجريبية · الأطباق والأسعار مقترحة</span>
+      <span lang="en" dir="ltr">Sample menu · Dishes and prices are provisional</span>
+    </p>
+    <button class="print-button" type="button" hidden><span lang="ar" dir="rtl">طباعة / حفظ PDF</span><span lang="en" dir="ltr">Print / Save PDF</span></button>
+  </footer>
+
+  <template id="section-template">
+    <section class="menu-section">
+      <header class="section-header">
+        <h2><span lang="en" dir="ltr"></span><span lang="ar" dir="rtl"></span></h2>
+      </header>
+      <ul class="dish-list"></ul>
+      <p class="print-note"><span lang="en" dir="ltr">Sample menu · Dishes and prices are provisional</span><span lang="ar" dir="rtl">قائمة تجريبية · الأطباق والأسعار مقترحة</span></p>
+    </section>
+  </template>
+
+  <template id="dish-template">
+    <li class="dish">
+      <div class="dish-media"><img width="512" height="512" decoding="async" alt=""></div>
+      <div class="dish-copy">
+        <h3><span lang="en" dir="ltr"></span><span lang="ar" dir="rtl"></span></h3>
+        <p class="description-en" lang="en" dir="ltr"></p>
+        <p class="description-ar" lang="ar" dir="rtl"></p>
+        <p class="price"><bdi lang="en" dir="ltr"></bdi><bdi lang="ar" dir="rtl"></bdi></p>
+      </div>
+    </li>
+  </template>
+</body>
+</html>
+
+
