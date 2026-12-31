@@ -1,0 +1,95 @@
+@page {
+  size: A4 portrait;
+  margin: 11mm;
+}
+
+html, body { margin: 0; padding: 0; background: var(--cream); }
+html { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.skip-link, .masthead, .categories, .site-footer { display: none !important; }
+.menu-book { width: auto; margin: 0; direction: ltr; background: var(--grain), var(--cream); }
+
+.print-cover {
+  position: relative;
+  isolation: isolate;
+  height: 274mm;
+  overflow: hidden;
+  padding: 13mm 10mm;
+  break-after: page;
+  color: var(--chocolate);
+  background: radial-gradient(ellipse at 90% 86%, var(--beige), transparent 60%);
+}
+
+.print-cover::before, .print-cover::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto auto -58mm -50mm;
+  width: 260mm;
+  height: 84mm;
+  border: 1px solid var(--caramel);
+  border-radius: 50%;
+  transform: rotate(-12deg);
+}
+.print-cover::after { inset-block-end: -64mm; }
+
+.print-engraving {
+  position: absolute;
+  z-index: -1;
+  inset: 10mm -1mm auto auto;
+  width: 107mm;
+  height: 93mm;
+  object-fit: contain;
+  opacity: .75;
+}
+.print-cover-brand {
+  display: grid;
+  justify-items: center;
+  width: 86mm;
+  text-align: center;
+}
+.print-logo { width: 56mm; height: auto; margin-block: -8mm -5mm; }
+.print-cover h2 { font: 700 46pt/.96 var(--serif); text-transform: uppercase; letter-spacing: -.035em; }
+.print-cover h2 [lang="ar"] { display: block; margin-block-start: 2.5mm; font-size: 22pt; line-height: 1.25; letter-spacing: 0; }
+.print-cover-brand .flourish { --rule-width: 32mm; margin-block: 3mm; }
+.print-cover-brand p { font: 700 15pt/1.3 var(--serif); }
+.print-cover-brand p [lang="ar"] { display: block; font-size: 11pt; }
+.print-food { position: absolute; z-index: -1; inset: auto 2mm 8mm auto; width: 167mm; }
+.print-food img { width: 100%; height: auto; object-fit: contain; }
+
+.menu-chapter { min-height: 274mm; padding: 5mm 7mm; }
+#pasta { border-block-start: 0; }
+.menu-chapter + .menu-chapter { break-before: page; }
+.chapter-heading { min-height: 22mm; margin-block-end: 2mm; }
+.chapter-heading h2 { display: flex; align-items: baseline; gap: 4mm; font-size: 32pt; }
+.chapter-heading h2 [lang="ar"] { font-size: 20pt; }
+.chapter-heading::after { width: 26mm; height: 20mm; inset-inline-end: 10mm; }
+#pasta .chapter-heading::after { inset-inline: 10mm auto; }
+
+.dish-spread { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4.5mm 7mm; }
+.dish:nth-child(n) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'plate' 'caption';
+  gap: 1.2mm;
+  align-content: start;
+  break-inside: avoid;
+}
+.dish-photo { height: 53mm; width: 53mm; justify-self: center; }
+.dish-garnish { width: 17mm; }
+.dish-caption { padding: 0; }
+.dish h3 { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .6mm 2mm; padding-block-end: 2.8mm; font-size: 15.5pt; }
+.dish:nth-child(n) h3::after { width: 13mm; height: 2.1mm; }
+.dish h3 [lang="ar"] { font-size: 9.5pt; }
+.description-en, .description-ar { margin-block-start: .5mm; font-size: 9pt; line-height: 1.38; }
+.price { display: flex; justify-content: space-between; margin-block-start: .7mm; font-size: 8.5pt; }
+
+.print-note {
+  display: flex;
+  justify-content: space-between;
+  gap: 3mm;
+  margin-block-start: 4mm;
+  padding-block-start: 2mm;
+  border-block-start: 1px solid var(--caramel);
+  color: var(--chocolate);
+  font-size: 8pt;
+  break-inside: avoid;
+}
